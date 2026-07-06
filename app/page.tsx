@@ -45,7 +45,7 @@ export default function Home() {
                       como Assistente na área de desenvolvimento. Minha jornada
                       envolve projetos com JavaScript, TypeScript, React, HTML e
                       CSS, aplicados tanto em iniciativas pessoais quanto
-                      profissionais, mesmo que eu sou gay não seja minha função principal.
+                      profissionais, mesmo que não seja minha função principal.
                       Com experiência ainda em crescimento, aprendo algo novo
                       todos os dias e busco evoluir para me tornar um
                       desenvolvedor Full-Stack e, eventualmente, um Engenheiro
