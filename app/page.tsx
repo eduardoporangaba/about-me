@@ -1,13 +1,15 @@
 import Image from "next/image";
 import ExperienceList from "./experiences";
-import TypeAnimation from "./nameAnimation";
+import { AuroraBackground } from "./components/aurora-background";
 import { ContainerScroll } from "./components/container-scroll";
 import { HeroActions } from "./components/hero-actions";
+import { HeroTitle } from "./components/hero-title";
 import { SocialGlassNavbar } from "./components/social-glass-navbar";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background font-mono tracking-wide">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-background font-mono tracking-wide">
+      <AuroraBackground />
       <SocialGlassNavbar />
 
       {/* Espaço para compensar navbar fixa */}
@@ -19,10 +21,10 @@ export default function Home() {
           <ContainerScroll
             titleComponent={
               <div className="space-y-4">
-                <p className="text-base font-medium tracking-normal text-purple-100/80 sm:text-lg">
+                <p className="text-base font-medium tracking-normal text-accent-soft/80 sm:text-lg">
                   Opa! me chamo
                 </p>
-                <TypeAnimation />
+                <HeroTitle />
                 <HeroActions />
               </div>
             }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuroraBackground } from "../components/aurora-background";
 import { ContactChannelCard } from "../components/contact-channel-card";
 import { SocialGlassNavbar } from "../components/social-glass-navbar";
 
@@ -30,7 +31,8 @@ const contactChannels = [
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background font-mono tracking-wide text-foreground">
+    <div className="relative isolate min-h-screen overflow-hidden bg-background font-mono tracking-wide text-foreground">
+      <AuroraBackground />
       <SocialGlassNavbar />
 
       <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pb-14 pt-32 sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
