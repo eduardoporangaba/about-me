@@ -13,8 +13,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eduardo Porangaba",
-  description: "Retrabalhado por Mim",
+  title: {
+    default: "Eduardo Porangaba | Portfólio",
+    template: "%s | Eduardo Porangaba",
+  },
+  description:
+    "Portfólio de Eduardo Porangaba: desenvolvimento web com React, TypeScript e Next.js, além de suporte e infraestrutura de T.I.",
+  authors: [{ name: "Eduardo Porangaba" }],
+  openGraph: {
+    title: "Eduardo Porangaba | Portfólio",
+    description:
+      "Desenvolvimento web com React, TypeScript e Next.js, além de suporte e infraestrutura de T.I.",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -23,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

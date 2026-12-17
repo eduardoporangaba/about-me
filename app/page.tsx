@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import ExperienceList from "./experiences";
 import TypeAnimation from "./nameAnimation";
@@ -14,7 +13,6 @@ export default function Home() {
       {/* Espaço para compensar navbar fixa */}
       <div className="pt-20" />
 
-      {/* Conteúdo principal - resto igual */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero section */}
         <section className="overflow-visible pt-4 sm:pt-6">
@@ -70,12 +68,6 @@ export default function Home() {
                 </div>
 
               </div>
-
-              {/* Camada futura para a assinatura animada por cima do texto. */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-8 right-8 z-20 h-24 w-64"
-              />
             </div>
           </ContainerScroll>
         </section>
@@ -106,7 +98,6 @@ export default function Home() {
                     alt="Eduardo Porangaba"
                     width={1179}
                     height={851}
-                    unoptimized
                     sizes="(max-width: 767px) 92vw, (max-width: 1279px) 420px, 480px"
                     className="h-auto w-full rounded-xl object-contain"
                   />
@@ -117,10 +108,10 @@ export default function Home() {
         </section>
 
         {/* Footer */}
-        <footer className="text-center text-sm text-gray-500 py-6 mt-10 border-t border-neutral-200 dark:border-neutral-800">
+        <footer className="text-center text-sm text-gray-500 py-6 mt-10 border-t border-purple-300/10">
           Projeto adaptado por Eduardo Porangaba usando Next.js, TypeScript e
           TailwindCSS.
-          <br />© 2025, Portfólio de Apresentação Pessoal.
+          <br />© {new Date().getFullYear()}, Portfólio de Apresentação Pessoal.
         </footer>
       </main>
     </div>

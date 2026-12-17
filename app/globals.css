@@ -12,93 +12,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: white) {
-  :root {
-    --background: #231243;
-    --foreground: #3b1e63;
-  }
-}
-
 body {
   background: var(--background);
   color: #d1d1d1;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.rainbow {
-  animation: rainbow 4s infinite;
-}
-
-@keyframes rainbow {
-  0% {
-    color: #ff3b3b;
-  }
-  25% {
-    color: #ffa63b;
-  }
-  50% {
-    color: #3bff75;
-  }
-  75% {
-    color: #3bb3ff;
-  }
-  100% {
-    color: #ff3bff;
-  }
-}
-
-.cursor {
-  animation: blink 0.7s infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.glitch {
-  position: relative;
-  color: white;
-}
-
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-}
-
-.glitch:hover {
-  animation: glitch 0.3s infinite;
-}
-
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-  100% {
-    transform: translate(0);
-  }
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
 @layer utilities {
-  .animate-fade {
-    animation: fadeIn 0.15s ease-out;
-  }
-
   .hero-tech-marquee {
     animation: heroTechMarquee 24s linear infinite;
   }
@@ -149,17 +69,6 @@ body {
       transform: translateX(0);
     }
   }
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   @keyframes heroTechMarquee {
     from {
       transform: translateX(0);

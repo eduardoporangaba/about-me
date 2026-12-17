@@ -3,7 +3,7 @@ import { ContactChannelCard } from "../components/contact-channel-card";
 import { SocialGlassNavbar } from "../components/social-glass-navbar";
 
 export const metadata: Metadata = {
-  title: "Contato | Eduardo Porangaba",
+  title: "Contato",
   description: "Entre em contato com Eduardo Porangaba por WhatsApp ou e-mail.",
 };
 
