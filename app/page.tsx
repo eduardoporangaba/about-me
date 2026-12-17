@@ -4,6 +4,8 @@ import { ContainerScroll } from "./components/container-scroll";
 import { ExperienceTimeline } from "./components/experience-timeline";
 import { HeroActions } from "./components/hero-actions";
 import { HeroTitle } from "./components/hero-title";
+import { Reveal } from "./components/motion/reveal";
+import { ScrollProgress } from "./components/motion/scroll-progress";
 import { ProjectGrid } from "./components/project-grid";
 import { SectionHeading } from "./components/section-heading";
 import { SocialGlassNavbar } from "./components/social-glass-navbar";
@@ -11,6 +13,7 @@ import { SocialGlassNavbar } from "./components/social-glass-navbar";
 export default function Home() {
   return (
     <div className="relative isolate min-h-screen overflow-x-clip bg-background font-mono tracking-wide">
+      <ScrollProgress />
       <AuroraBackground />
       <SocialGlassNavbar />
 
@@ -23,11 +26,17 @@ export default function Home() {
           <ContainerScroll
             titleComponent={
               <div className="space-y-4">
-                <p className="text-base font-medium tracking-normal text-accent-soft/80 sm:text-lg">
-                  Opa! me chamo
-                </p>
-                <HeroTitle />
-                <HeroActions />
+                <Reveal>
+                  <p className="text-base font-medium tracking-normal text-accent-soft/80 sm:text-lg">
+                    Opa! me chamo
+                  </p>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <HeroTitle />
+                </Reveal>
+                <Reveal delay={0.25}>
+                  <HeroActions />
+                </Reveal>
               </div>
             }
           >
@@ -81,7 +90,9 @@ export default function Home() {
           id="experiencia"
           className="mt-16 scroll-mt-28 py-10 sm:mt-12 sm:scroll-mt-32 sm:py-12 md:mt-0"
         >
-          <SectionHeading eyebrow="Trajetória" title="Experiência" />
+          <Reveal>
+            <SectionHeading eyebrow="Trajetória" title="Experiência" />
+          </Reveal>
 
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,440px)] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(380px,480px)]">
             <div className="order-2 min-w-0 lg:order-1">
@@ -92,19 +103,21 @@ export default function Home() {
               aria-label="Foto de Eduardo Porangaba"
               className="order-1 mx-auto w-full max-w-md lg:sticky lg:top-28 lg:order-2 lg:mx-0 lg:max-w-none"
             >
-              <div className="relative overflow-hidden rounded-[28px] border border-line surface-gradient p-3 shadow-elevated">
-                <div className="absolute inset-0 sheen" />
-                <div className="relative z-10 overflow-hidden rounded-2xl border border-line bg-surface-deep/70 p-2">
-                  <Image
-                    src="/eu_2.png"
-                    alt="Eduardo Porangaba"
-                    width={1179}
-                    height={851}
-                    sizes="(max-width: 767px) 92vw, (max-width: 1279px) 420px, 480px"
-                    className="h-auto w-full rounded-xl object-contain"
-                  />
+              <Reveal delay={0.15}>
+                <div className="relative overflow-hidden rounded-[28px] border border-line surface-gradient p-3 shadow-elevated">
+                  <div className="absolute inset-0 sheen" />
+                  <div className="relative z-10 overflow-hidden rounded-2xl border border-line bg-surface-deep/70 p-2">
+                    <Image
+                      src="/eu_2.png"
+                      alt="Eduardo Porangaba"
+                      width={1179}
+                      height={851}
+                      sizes="(max-width: 767px) 92vw, (max-width: 1279px) 420px, 480px"
+                      className="h-auto w-full rounded-xl object-contain"
+                    />
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             </aside>
           </div>
         </section>
@@ -114,11 +127,13 @@ export default function Home() {
           id="projetos"
           className="scroll-mt-28 py-10 sm:scroll-mt-32 sm:py-16"
         >
-          <SectionHeading
-            eyebrow="Portfólio"
-            title="Projetos"
-            description="Alguns trabalhos pessoais e profissionais em que coloquei a mão no código."
-          />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Portfólio"
+              title="Projetos"
+              description="Alguns trabalhos pessoais e profissionais em que coloquei a mão no código."
+            />
+          </Reveal>
           <ProjectGrid />
         </section>
 

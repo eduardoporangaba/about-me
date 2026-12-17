@@ -1,14 +1,20 @@
 import Image from "next/image";
 import { moreProjectsHref, projects, type Project } from "../data/projects";
+import { Reveal } from "./motion/reveal";
+import { Spotlight } from "./motion/spotlight";
 
 /** Grade de projetos, terminando com um card "em breve" que leva ao GitHub. */
 export function ProjectGrid() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-      {projects.map((project) => (
-        <ProjectCard key={project.title} project={project} />
+      {projects.map((project, index) => (
+        <Reveal key={project.title} delay={index * 0.08} className="h-full">
+          <ProjectCard project={project} />
+        </Reveal>
       ))}
-      <MoreProjectsCard />
+      <Reveal delay={projects.length * 0.08} className="h-full">
+        <MoreProjectsCard />
+      </Reveal>
     </div>
   );
 }
@@ -17,7 +23,10 @@ function ProjectCard({ project }: { project: Project }) {
   const { title, description, tags, status, repo, demo, image, note } = project;
 
   return (
-    <article className="gradient-border group flex flex-col overflow-hidden rounded-3xl shadow-elevated transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none">
+    <Spotlight
+      as="article"
+      className="gradient-border group flex h-full flex-col overflow-hidden rounded-3xl shadow-elevated transition-transform duration-300 hover:-translate-y-1 motion-reduce:transform-none"
+    >
       {/* Capa: imagem do projeto ou um gradiente com a inicial */}
       <div className="relative h-44 overflow-hidden border-b border-line">
         {image ? (
@@ -67,7 +76,7 @@ function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
       </div>
-    </article>
+    </Spotlight>
   );
 }
 
@@ -103,7 +112,7 @@ function MoreProjectsCard() {
       href={moreProjectsHref}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex min-h-72 flex-col items-center justify-center rounded-3xl border border-dashed border-line-strong bg-surface/30 p-8 text-center transition-colors duration-300 hover:border-accent-2/50 hover:bg-surface/60 focus-visible:border-accent-2/60 focus-visible:outline-none"
+      className="group flex h-full min-h-72 flex-col items-center justify-center rounded-3xl border border-dashed border-line-strong bg-surface/30 p-8 text-center transition-colors duration-300 hover:border-accent-2/50 hover:bg-surface/60 focus-visible:border-accent-2/60 focus-visible:outline-none"
     >
       <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line text-2xl text-accent-soft transition-transform duration-300 group-hover:rotate-90 motion-reduce:transform-none">
         +

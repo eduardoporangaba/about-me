@@ -1,4 +1,6 @@
 import { experiences } from "../data/experiences";
+import { Reveal } from "./motion/reveal";
+import { Spotlight } from "./motion/spotlight";
 
 /** Linha do tempo vertical com todas as experiências visíveis de uma vez. */
 export function ExperienceTimeline() {
@@ -10,8 +12,13 @@ export function ExperienceTimeline() {
         className="absolute bottom-2 left-[7px] top-2 w-px bg-linear-to-b from-accent via-accent-2/50 to-transparent sm:left-[9px]"
       />
 
-      {experiences.map((exp) => (
-        <li key={`${exp.role}-${exp.period}`} className="relative">
+      {experiences.map((exp, index) => (
+        <Reveal
+          as="li"
+          key={`${exp.role}-${exp.period}`}
+          delay={index * 0.12}
+          className="relative"
+        >
           {/* Marcador */}
           <span
             aria-hidden="true"
@@ -29,7 +36,11 @@ export function ExperienceTimeline() {
             />
           </span>
 
-          <article className="rounded-2xl border border-line bg-surface/60 p-6 shadow-elevated backdrop-blur-sm transition-colors duration-300 hover:border-line-strong sm:p-7">
+          <Spotlight
+            as="article"
+            color="rgb(34 211 238 / 0.10)"
+            className="rounded-2xl border border-line bg-surface/60 p-6 shadow-elevated backdrop-blur-sm transition-colors duration-300 hover:border-line-strong sm:p-7"
+          >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 {exp.period}
@@ -72,8 +83,8 @@ export function ExperienceTimeline() {
                 </li>
               ))}
             </ul>
-          </article>
-        </li>
+          </Spotlight>
+        </Reveal>
       ))}
     </ol>
   );
