@@ -30,18 +30,18 @@ const contactChannels = [
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background font-mono tracking-wide text-zinc-100">
+    <div className="relative min-h-screen overflow-hidden bg-background font-mono tracking-wide text-foreground">
       <SocialGlassNavbar />
 
       <main className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pb-14 pt-32 sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
         <header className="mx-auto max-w-3xl text-center">
-          <p className="inline-flex rounded-full border border-purple-300/20 bg-purple-400/10 px-4 py-2 text-xs font-semibold tracking-normal text-purple-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] sm:text-sm">
+          <p className="inline-flex rounded-full border border-line bg-accent/10 px-4 py-2 text-xs font-semibold tracking-normal text-purple-200 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] sm:text-sm">
             Contato &amp; colaboração
           </p>
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
             Entre em contato
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 tracking-normal text-zinc-400 sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 tracking-normal text-muted sm:text-lg sm:leading-8">
             Tem um projeto, uma oportunidade ou quer conversar sobre tecnologia?
             Escolha o canal que fizer mais sentido para você.
           </p>

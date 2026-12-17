@@ -91,8 +91,8 @@ export default function ExperienceList() {
                 min-w-max lg:min-w-0 shrink-0 lg:shrink
                 ${
                   selected === idx
-                    ? "border-purple-400 bg-purple-900/20 text-purple-300 shadow-lg"
-                    : "border-transparent text-gray-400 hover:text-white hover:border-purple-500/50 hover:bg-white/5"
+                    ? "border-accent bg-accent/10 text-accent-soft shadow-lg"
+                    : "border-transparent text-muted hover:text-white hover:border-accent/50 hover:bg-white/5"
                 }
               `}
             >
@@ -111,22 +111,22 @@ export default function ExperienceList() {
           tabIndex={0}
           className="flex-1 min-w-0"
         >
-          <div className="bg-gray-900/30 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-gray-800">
+          <div className="bg-surface/60 backdrop-blur-sm rounded-xl p-6 sm:p-8 border border-line shadow-elevated">
             <h3 className="text-2xl font-bold text-white">
               {currentExp.role}
-              <span className="text-purple-400">
+              <span className="text-accent-soft">
                 {" @ "}
                 {/* Mesmo truque aqui no @ empresa */}
                 <span className="hidden lg:inline">{currentExp.company}</span>
                 <span className="lg:hidden">{currentExp.shortCompany}</span>
               </span>
             </h3>
-            <p className="text-gray-400 mt-2 mb-8">{currentExp.period}</p>
+            <p className="text-muted mt-2 mb-8">{currentExp.period}</p>
 
             <ul className="space-y-4">
               {currentExp.highlights.map((item, i) => (
-                <li key={i} className="flex gap-4 text-gray-300">
-                  <span className="text-purple-400 mt-1 shrink-0">▸</span>
+                <li key={i} className="flex gap-4 text-foreground/85">
+                  <span className="text-accent mt-1 shrink-0">▸</span>
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}

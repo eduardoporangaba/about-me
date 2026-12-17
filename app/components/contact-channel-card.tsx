@@ -10,7 +10,7 @@ const cardStyles = {
     glow:
       "bg-[radial-gradient(circle_at_top_left,rgba(168,85,247,0.24),transparent_58%)]",
     icon:
-      "bg-gradient-to-br from-purple-500 to-violet-700 shadow-[0_12px_30px_rgba(139,92,246,0.25)]",
+      "bg-gradient-to-br from-accent to-violet-700 shadow-[0_12px_30px_rgba(139,92,246,0.25)]",
   },
 } as const;
 
@@ -40,7 +40,7 @@ export function ContactChannelCard({
       href={href}
       target={newTab ? "_blank" : undefined}
       rel={newTab ? "noopener noreferrer" : undefined}
-      className="group relative isolate min-h-64 overflow-hidden rounded-3xl border border-purple-200/15 bg-[#160d2b]/92 p-7 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06),0_24px_60px_rgba(7,2,18,0.28)] transition duration-300 hover:-translate-y-1 hover:border-purple-200/30 hover:bg-[#1d1037] focus-visible:-translate-y-1 focus-visible:border-purple-200/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-200/70 focus-visible:ring-offset-4 focus-visible:ring-offset-[#160d2b] motion-reduce:transform-none motion-reduce:transition-none sm:p-8"
+      className="group relative isolate min-h-64 overflow-hidden rounded-3xl border border-line bg-surface/90 p-7 shadow-elevated transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:bg-surface-strong focus-visible:-translate-y-1 focus-visible:border-purple-200/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-200/70 focus-visible:ring-offset-4 focus-visible:ring-offset-surface motion-reduce:transform-none motion-reduce:transition-none sm:p-8"
     >
       <span
         aria-hidden="true"
@@ -65,7 +65,7 @@ export function ContactChannelCard({
       <span className="mt-2 block text-sm font-medium tracking-normal text-purple-200/75">
         {label}
       </span>
-      <span className="mt-3 block max-w-sm text-sm leading-6 tracking-normal text-zinc-400 transition-colors duration-300 group-hover:text-zinc-300 group-focus-visible:text-zinc-300">
+      <span className="mt-3 block max-w-sm text-sm leading-6 tracking-normal text-muted transition-colors duration-300 group-hover:text-zinc-300 group-focus-visible:text-zinc-300">
         {description}
       </span>
       <span className="mt-6 inline-flex border-b border-purple-200/20 pb-1 text-sm font-semibold tracking-normal text-zinc-100 transition duration-300 group-hover:border-purple-200/70 group-focus-visible:border-purple-200/70">

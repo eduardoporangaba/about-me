@@ -118,9 +118,9 @@ function Card({ rotate, scale, children, shouldReduceMotion }: CardProps) {
         boxShadow:
           "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
       }}
-      className="mx-auto mt-8 h-[44rem] w-full max-w-5xl rounded-[28px] border-4 border-[#6C6C6C] bg-[#222222] p-2 shadow-2xl sm:h-[40rem] md:mt-10 md:h-[38rem] md:rounded-[30px] md:p-5 lg:h-[36rem] xl:h-[34rem]"
+      className="mx-auto mt-8 h-[44rem] w-full max-w-5xl rounded-[28px] border-4 border-line-strong bg-surface p-2 shadow-2xl sm:h-[40rem] md:mt-10 md:h-[38rem] md:rounded-[30px] md:p-5 lg:h-[36rem] xl:h-[34rem]"
     >
-      <div className="h-full w-full overflow-hidden rounded-[20px] bg-zinc-950 text-white md:rounded-2xl">
+      <div className="h-full w-full overflow-hidden rounded-[20px] bg-surface-deep text-white md:rounded-2xl">
         {children}
       </div>
     </motion.div>

@@ -22,7 +22,7 @@ export default function AboutMe() {
           Portfólio
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 sm:gap-8 w-full mb-12">
-          <div className="bg-neutral-100 dark:bg-neutral-800 p-4 sm:p-6 rounded-lg shadow-md">
+          <div className="rounded-xl border border-line bg-surface p-4 shadow-elevated sm:p-6">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
               Projeto Pessoal 1
             </h3>
@@ -32,12 +32,12 @@ export default function AboutMe() {
             </p>
             <a
               href="https://link-do-projeto.com"
-              className="text-blue-500 hover:underline"
+              className="text-accent-soft hover:underline"
             >
               Ver Projeto
             </a>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 p-4 sm:p-6 rounded-lg shadow-md">
+          <div className="rounded-xl border border-line bg-surface p-4 shadow-elevated sm:p-6">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
               Projeto Profissional 1
             </h3>
@@ -47,12 +47,12 @@ export default function AboutMe() {
             </p>
             <a
               href="https://link-do-projeto.com"
-              className="text-blue-500 hover:underline"
+              className="text-accent-soft hover:underline"
             >
               Ver Projeto
             </a>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 p-4 sm:p-6 rounded-lg shadow-md">
+          <div className="rounded-xl border border-line bg-surface p-4 shadow-elevated sm:p-6">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
               Projeto Pessoal 2
             </h3>
@@ -62,12 +62,12 @@ export default function AboutMe() {
             </p>
             <a
               href="https://link-do-projeto.com"
-              className="text-blue-500 hover:underline"
+              className="text-accent-soft hover:underline"
             >
               Ver Projeto
             </a>
           </div>
-          <div className="bg-neutral-100 dark:bg-neutral-800 p-4 sm:p-6 rounded-lg shadow-md">
+          <div className="rounded-xl border border-line bg-surface p-4 shadow-elevated sm:p-6">
             <h3 className="text-lg sm:text-xl font-bold mb-2">
               Projeto Profissional 2
             </h3>
@@ -76,7 +76,7 @@ export default function AboutMe() {
             </p>
             <a
               href="https://link-do-projeto.com"
-              className="text-blue-500 hover:underline"
+              className="text-accent-soft hover:underline"
             >
               Ver Projeto
             </a>
@@ -84,7 +84,7 @@ export default function AboutMe() {
         </div>
       </div>
 
-      <footer className="text-center text-sm text-gray-500 py-6 w-full border-t border-neutral-200 dark:border-neutral-800">
+      <footer className="text-center text-sm text-muted py-6 w-full border-t border-line">
         Projeto pensado por Eduardo Porangaba usando Next.js, TypeScript e
         TailwindCSS.
         <br />© 2025 exclusive license.

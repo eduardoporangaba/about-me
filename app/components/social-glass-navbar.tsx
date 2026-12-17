@@ -183,7 +183,7 @@ export function SocialGlassNavbar() {
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
         isScrolled
           ? "border-b border-transparent bg-transparent pt-2"
-          : "border-b border-purple-300/10 bg-[#231243]/80 backdrop-blur-md"
+          : "border-b border-line bg-background/80 backdrop-blur-md"
       }`}
     >
       <div
@@ -194,8 +194,8 @@ export function SocialGlassNavbar() {
         <div
           className={`relative flex max-w-[calc(100vw-1.5rem)] items-center rounded-full border p-1.5 backdrop-blur-xl transition-all duration-300 ease-out ${
             isScrolled
-              ? "border-purple-200/30 bg-[#160d2b]/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_18px_46px_rgba(7,2,18,0.46),0_0_34px_rgba(168,85,247,0.18)]"
-              : "border-purple-300/25 bg-[#160d2b]/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_16px_42px_rgba(9,4,20,0.28),0_0_30px_rgba(124,58,237,0.1)]"
+              ? "border-line-strong bg-surface/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_18px_46px_rgba(7,2,18,0.46),0_0_34px_rgba(168,85,247,0.18)]"
+              : "border-line-strong bg-surface/75 shadow-[inset_0_1px_1px_rgba(255,255,255,0.08),0_16px_42px_rgba(9,4,20,0.28),0_0_30px_rgba(124,58,237,0.1)]"
           }`}
           onMouseLeave={() => setHoveredLabel(null)}
           onBlur={(event) => {
@@ -217,7 +217,7 @@ export function SocialGlassNavbar() {
 
           <span
             aria-hidden="true"
-            className="mx-1 h-7 w-px bg-purple-100/15"
+            className="mx-1 h-7 w-px bg-line"
           />
 
           <div ref={menuRef} className="relative">
@@ -242,7 +242,7 @@ export function SocialGlassNavbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: reduceMotion ? 0 : 0.18 }}
-                  className="absolute right-0 top-[calc(100%+0.75rem)] w-48 overflow-hidden rounded-2xl border border-purple-200/15 bg-[#160d2b]/95 p-1.5 text-sm text-zinc-200 shadow-[0_18px_44px_rgba(4,2,12,0.45)] backdrop-blur-xl"
+                  className="absolute right-0 top-[calc(100%+0.75rem)] w-48 overflow-hidden rounded-2xl border border-line bg-surface/95 p-1.5 text-sm text-zinc-200 shadow-[0_18px_44px_rgba(4,2,12,0.45)] backdrop-blur-xl"
                 >
                   <Link
                     href="/dududu-edu"
