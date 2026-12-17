@@ -6,6 +6,15 @@ import { SocialGlassNavbar } from "../components/social-glass-navbar";
 export const metadata: Metadata = {
   title: "Contato",
   description: "Entre em contato com Eduardo Porangaba por WhatsApp ou e-mail.",
+  alternates: { canonical: "/contato" },
+  openGraph: {
+    title: "Contato | Eduardo Porangaba",
+    description: "Entre em contato com Eduardo Porangaba por WhatsApp ou e-mail.",
+    url: "/contato",
+    siteName: "Eduardo Porangaba",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 const contactChannels = [

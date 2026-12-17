@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { AuroraBackground } from "./components/aurora-background";
 import { ContainerScroll } from "./components/container-scroll";
@@ -9,6 +10,10 @@ import { ScrollProgress } from "./components/motion/scroll-progress";
 import { ProjectGrid } from "./components/project-grid";
 import { SectionHeading } from "./components/section-heading";
 import { SocialGlassNavbar } from "./components/social-glass-navbar";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
