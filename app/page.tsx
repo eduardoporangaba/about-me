@@ -1,9 +1,11 @@
 import Image from "next/image";
-import ExperienceList from "./experiences";
 import { AuroraBackground } from "./components/aurora-background";
 import { ContainerScroll } from "./components/container-scroll";
+import { ExperienceTimeline } from "./components/experience-timeline";
 import { HeroActions } from "./components/hero-actions";
 import { HeroTitle } from "./components/hero-title";
+import { ProjectGrid } from "./components/project-grid";
+import { SectionHeading } from "./components/section-heading";
 import { SocialGlassNavbar } from "./components/social-glass-navbar";
 
 export default function Home() {
@@ -79,13 +81,11 @@ export default function Home() {
           id="experiencia"
           className="mt-16 scroll-mt-28 py-10 sm:mt-12 sm:scroll-mt-32 sm:py-12 md:mt-0"
         >
-          <h2 className="mb-4 text-2xl font-bold sm:mb-6 sm:text-3xl">
-            Experiências:
-          </h2>
+          <SectionHeading eyebrow="Trajetória" title="Experiência" />
 
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,440px)] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(380px,480px)]">
             <div className="order-2 min-w-0 lg:order-1">
-              <ExperienceList />
+              <ExperienceTimeline />
             </div>
 
             <aside
@@ -107,6 +107,19 @@ export default function Home() {
               </div>
             </aside>
           </div>
+        </section>
+
+        {/* Projetos */}
+        <section
+          id="projetos"
+          className="scroll-mt-28 py-10 sm:scroll-mt-32 sm:py-16"
+        >
+          <SectionHeading
+            eyebrow="Portfólio"
+            title="Projetos"
+            description="Alguns trabalhos pessoais e profissionais em que coloquei a mão no código."
+          />
+          <ProjectGrid />
         </section>
 
         {/* Footer */}

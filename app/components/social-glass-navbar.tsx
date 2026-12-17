@@ -33,6 +33,12 @@ const navigationItems = [
   },
 ] as const;
 
+const menuLinks = [
+  { href: "/#experiencia", label: "Experiência" },
+  { href: "/#projetos", label: "Projetos" },
+  { href: "/contato", label: "Contato" },
+] as const;
+
 type NavigationLabel = (typeof navigationItems)[number]["label"];
 type NavigationItem = (typeof navigationItems)[number];
 
@@ -244,32 +250,19 @@ export function SocialGlassNavbar() {
                   transition={{ duration: reduceMotion ? 0 : 0.18 }}
                   className="absolute right-0 top-[calc(100%+0.75rem)] w-48 overflow-hidden rounded-2xl border border-line bg-surface/95 p-1.5 text-sm text-zinc-200 shadow-[0_18px_44px_rgba(4,2,12,0.45)] backdrop-blur-xl"
                 >
-                  <Link
-                    href="/dududu-edu"
-                    onClick={() => setMenuOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 transition hover:bg-white/8 hover:text-white focus-visible:bg-white/8 focus-visible:text-white focus-visible:outline-none"
-                  >
-                    Saber mais
-                  </Link>
-                  <Link
-                    href="/contato"
-                    aria-current={pathname === "/contato" ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                    className={`block rounded-xl px-4 py-2.5 transition hover:bg-white/8 hover:text-white focus-visible:bg-white/8 focus-visible:text-white focus-visible:outline-none ${
-                      pathname === "/contato"
-                        ? "bg-purple-400/15 text-white"
-                        : ""
-                    }`}
-                  >
-                    Contato
-                  </Link>
-                  <Link
-                    href="/dududu-edu"
-                    onClick={() => setMenuOpen(false)}
-                    className="block rounded-xl px-4 py-2.5 transition hover:bg-white/8 hover:text-white focus-visible:bg-white/8 focus-visible:text-white focus-visible:outline-none"
-                  >
-                    DuDudu&amp;Edu
-                  </Link>
+                  {menuLinks.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={`block rounded-xl px-4 py-2.5 transition hover:bg-white/8 hover:text-white focus-visible:bg-white/8 focus-visible:text-white focus-visible:outline-none ${
+                        pathname === item.href ? "bg-accent/15 text-white" : ""
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </motion.div>
               )}
             </AnimatePresence>

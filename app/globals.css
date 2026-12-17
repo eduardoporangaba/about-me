@@ -31,6 +31,7 @@
   --animate-aurora-2: aurora-2 26s ease-in-out infinite alternate;
   --animate-aurora-3: aurora-3 30s ease-in-out infinite alternate;
   --animate-gradient-pan: gradient-pan 8s ease-in-out infinite alternate;
+  --animate-border-spin: border-spin 5s linear infinite;
 
   @keyframes aurora-1 {
     from { transform: translate3d(0, 0, 0) scale(1); }
@@ -43,6 +44,9 @@
   @keyframes aurora-3 {
     from { transform: translate3d(-50%, 0, 0) scale(0.9); }
     to { transform: translate3d(-40%, -12%, 0) scale(1.1); }
+  }
+  @keyframes border-spin {
+    to { --border-angle: 360deg; }
   }
   @keyframes gradient-pan {
     from { background-position: 0% 50%; }
@@ -103,6 +107,42 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/*
+ * Borda em gradiente cônico (roxo → ciano). Parada por padrão; gira
+ * quando o card recebe hover ou foco.
+ */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 135deg;
+  inherits: false;
+}
+
+@utility gradient-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    conic-gradient(
+        from var(--border-angle),
+        var(--color-line) 0%,
+        var(--color-accent) 18%,
+        var(--color-accent-2) 32%,
+        var(--color-line) 48%,
+        var(--color-line) 100%
+      )
+      border-box;
+  animation: var(--animate-border-spin);
+  animation-play-state: paused;
+
+  &:hover,
+  &:focus-within {
+    animation-play-state: running;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
@@ -114,25 +154,21 @@ body {
     animation: heroTechMarquee 24s linear infinite;
   }
 
-  .experience-scrollbar,
   .about-card-scrollbar {
     scrollbar-color: rgba(196, 181, 253, 0.68) rgba(255, 255, 255, 0.06);
     scrollbar-width: thin;
   }
 
-  .experience-scrollbar::-webkit-scrollbar,
   .about-card-scrollbar::-webkit-scrollbar {
     height: 0.45rem;
     width: 0.45rem;
   }
 
-  .experience-scrollbar::-webkit-scrollbar-track,
   .about-card-scrollbar::-webkit-scrollbar-track {
     background: rgba(255, 255, 255, 0.06);
     border-radius: 9999px;
   }
 
-  .experience-scrollbar::-webkit-scrollbar-thumb,
   .about-card-scrollbar::-webkit-scrollbar-thumb {
     background: linear-gradient(
       90deg,
@@ -144,7 +180,6 @@ body {
     box-shadow: 0 0 14px rgba(168, 85, 247, 0.24);
   }
 
-  .experience-scrollbar::-webkit-scrollbar-thumb:hover,
   .about-card-scrollbar::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(
       90deg,
